@@ -15,7 +15,6 @@ radio transmission.
 | 2 | Attacks: sniffing, command injection, mission tampering, GCS impersonation, param tampering | planned |
 | 3 | Defences: MAVLink 2 signing, intrusion detector, results matrix | planned |
 
-Full plan: [PLAN.md](PLAN.md)
 
 ## Architecture
 ```
