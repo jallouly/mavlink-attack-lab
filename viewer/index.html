@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MAVLink lab: live link view</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  html, body { margin: 0; height: 100%; font: 14px/1.4 system-ui, sans-serif; background: #0e1116; color: #e6e6e6; }
+  #map { position: absolute; inset: 0 340px 0 0; }
+  #side { position: absolute; top: 0; right: 0; bottom: 0; width: 340px; overflow-y: auto;
+          padding: 16px; box-sizing: border-box; background: #151a21; border-left: 1px solid #262d38; }
+  h1 { font-size: 16px; margin: 0 0 4px; }
+  .sub { color: #8b949e; font-size: 12px; margin-bottom: 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .k { color: #8b949e; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+  .v { font-size: 20px; font-variant-numeric: tabular-nums; }
+  .card { background: #1c222b; border-radius: 8px; padding: 8px 10px; }
+  .armed { color: #ff6b6b; } .disarmed { color: #7ee787; }
+  .warn { background: #3a1d1d; border: 1px solid #6e2c2c; color: #ffb4b4; border-radius: 8px;
+          padding: 8px 10px; font-size: 12px; margin-bottom: 14px; }
+  pre { font: 11px/1.45 ui-monospace, monospace; white-space: pre-wrap; margin: 0; color: #c9d1d9; }
+  #stale { display: none; color: #f0b429; font-size: 12px; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="side">
+  <h1>Live link view (passive)</h1>
+  <div class="sub">This page only <b>listens</b> to the radio link. Everything here is decoded from unauthenticated MAVLink traffic.</div>
+  <div id="stale">No traffic: is the simulator running?</div>
+  <div class="grid">
+    <div class="card"><div class="k">Mode</div><div class="v" id="mode">–</div></div>
+    <div class="card"><div class="k">State</div><div class="v" id="armed">–</div></div>
+    <div class="card"><div class="k">Altitude</div><div class="v" id="alt">–</div></div>
+    <div class="card"><div class="k">Speed</div><div class="v" id="spd">–</div></div>
+    <div class="card"><div class="k">GPS</div><div class="v" id="gps">–</div></div>
+    <div class="card"><div class="k">Waypoint</div><div class="v" id="wp">–</div></div>
+  </div>
+  <div class="warn" id="signed">Signed messages: –</div>
+  <div class="k">Talkers on the link (sysid:compid → msgs)</div>
+  <pre id="src" style="margin:4px 0 14px">–</pre>
+  <div class="k">Vehicle messages and sniffed commands</div>
+  <pre id="log" style="margin-top:4px">–</pre>
+</div>
+<script>
+const map = L.map('map').setView([2.8327, 101.7062], 18);
+const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+  { maxZoom: 20, maxNativeZoom: 19, attribution: 'Imagery © Esri' }).addTo(map);
+const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+  { maxZoom: 20, maxNativeZoom: 19, attribution: '© OpenStreetMap' });
+L.control.layers({ Satellite: sat, Map: osm }).addTo(map);
+
+const track = L.polyline([], { color: '#4dd0e1', weight: 3 }).addTo(map);
+const plan = L.polyline([], { color: '#ffd166', weight: 2, dashArray: '6 6' }).addTo(map);
+const wpLayer = L.layerGroup().addTo(map);
+const drone = L.circleMarker([0, 0], { radius: 8, color: '#fff', weight: 2, fillColor: '#ff4d4f', fillOpacity: 1 });
+let centred = false, lastMsgs = -1, sameCount = 0, missionKey = '';
+
+const $ = id => document.getElementById(id);
+async function tick() {
+  let s;
+  try { s = await (await fetch('/state', { cache: 'no-store' })).json(); } catch { return; }
+  sameCount = s.msgs === lastMsgs ? sameCount + 1 : 0; lastMsgs = s.msgs;
+  $('stale').style.display = sameCount > 10 ? 'block' : 'none';
+  if (s.pos) {
+    const [lat, lon, alt, spd] = s.pos;
+    drone.setLatLng([lat, lon]).addTo(map);
+    if (!centred) { map.setView([lat, lon], 18); centred = true; }
+    $('alt').textContent = alt.toFixed(1) + ' m';
+    $('spd').textContent = spd.toFixed(1) + ' m/s';
+  }
+  track.setLatLngs(s.track);
+  $('mode').textContent = s.mode ?? '–';
+  $('armed').textContent = s.armed ? 'ARMED' : 'disarmed';
+  $('armed').className = 'v ' + (s.armed ? 'armed' : 'disarmed');
+  $('gps').textContent = s.gps ? `${s.gps.sats} sats` : '–';
+  $('wp').textContent = s.wp_current ?? '–';
+  const pct = s.msgs ? (100 * s.signed / s.msgs).toFixed(1) : '–';
+  $('signed').textContent = `Signed messages: ${pct}% of ${s.msgs}. Anyone in range can read and inject.`;
+  $('src').textContent = Object.entries(s.sources).map(([k, v]) => `${k.padEnd(8)} → ${v}`).join('\n') || '–';
+  $('log').textContent = s.log.slice().reverse().join('\n') || '–';
+  const key = JSON.stringify(s.mission);
+  if (key !== missionKey) {
+    missionKey = key; wpLayer.clearLayers();
+    const items = Object.entries(s.mission).sort((a, b) => a[0] - b[0]).filter(([seq, it]) => it[3] === 16 && seq !== '0');  // 16 = NAV_WAYPOINT; seq 0 = home slot
+    plan.setLatLngs(items.map(([, it]) => [it[0], it[1]]));
+    items.forEach(([seq, it]) => L.marker([it[0], it[1]], { title: 'WP ' + seq })
+      .bindTooltip('WP ' + seq, { permanent: true, direction: 'top' }).addTo(wpLayer));
+  }
+}
+setInterval(tick, 250); tick();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "square",
+  "takeoff_alt": 20,
+  "waypoints": [
+    {"north": 60, "east": 0,  "alt": 20},
+    {"north": 60, "east": 60, "alt": 20},
+    {"north": 0,  "east": 60, "alt": 20},
+    {"north": 0,  "east": 0,  "alt": 20}
+  ]
+}

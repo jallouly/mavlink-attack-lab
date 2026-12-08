@@ -1,0 +1,4 @@
+# Lab overrides (kept minimal so the baseline is a stock vehicle)
+SYSID_THISMAV 1
+SYSID_MYGCS 255
+FS_GCS_ENABLE 0

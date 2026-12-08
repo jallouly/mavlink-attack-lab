@@ -1,0 +1,39 @@
+{
+ "pcap": "captures/baseline.pcap",
+ "total_packets": 3161,
+ "total_messages": 3157,
+ "bad_data": 4,
+ "duration_s": 136.115,
+ "signed_pct": 0.0,
+ "by_msg_type": {
+  "GLOBAL_POSITION_INT": 674,
+  "MISSION_CURRENT": 674,
+  "GPS_RAW_INT": 674,
+  "EKF_STATUS_REPORT": 669,
+  "HEARTBEAT": 275,
+  "STATUSTEXT": 59,
+  "PARAM_VALUE": 45,
+  "COMMAND_LONG": 24,
+  "COMMAND_ACK": 24,
+  "TIMESYNC": 13,
+  "MISSION_REQUEST": 7,
+  "MISSION_ITEM_INT": 7,
+  "MISSION_ITEM_REACHED": 6,
+  "GPS_GLOBAL_ORIGIN": 2,
+  "HOME_POSITION": 2,
+  "MISSION_COUNT": 1,
+  "MISSION_ACK": 1
+ },
+ "by_source": {
+  "1:1@172.30.0.10": {
+   "count": 2991,
+   "first_t": 0.0,
+   "last_t": 136.115
+  },
+  "255:190@172.30.0.20": {
+   "count": 166,
+   "first_t": 0.006,
+   "last_t": 133.07
+  }
+ }
+}

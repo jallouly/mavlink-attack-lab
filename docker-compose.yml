@@ -1,0 +1,46 @@
+name: mavlink-lab
+
+networks:
+  linknet:            # the shared "radio link"
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+
+services:
+  sitl:
+    image: mal-sitl:4.7.3
+    build: ./docker/sitl
+    environment:
+      - SPEEDUP=${SPEEDUP:-1}
+    networks:
+      linknet: {ipv4_address: 172.30.0.10}
+
+  sniffer:            # passive capture from inside the vehicle's network namespace
+    image: mal-tools:latest
+    network_mode: "service:sitl"
+    cap_add: [NET_RAW, NET_ADMIN]
+    volumes: ["./captures:/captures"]
+    command: tcpdump -Z root -i eth0 -U -n -w /captures/${RUN:-baseline}.pcap udp port 14550
+    depends_on: [sitl]
+
+  gcs:                # the legitimate operator
+    image: mal-tools:latest
+    build: ./docker/tools
+    networks:
+      linknet: {ipv4_address: 172.30.0.20}
+    volumes: ["./gcs:/lab/gcs:ro", "./results:/lab/results"]
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    command: python -u /lab/gcs/gcs.py --out /lab/results/${RUN:-baseline}
+    depends_on: [sitl]
+    profiles: [fly]
+
+  viewer:             # passive live map: listens to the link, never transmits
+    image: mal-tools:latest
+    networks:
+      linknet: {ipv4_address: 172.30.0.30}
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["./viewer:/lab/viewer:ro"]
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    command: python -u /lab/viewer/server.py
+    profiles: [view]

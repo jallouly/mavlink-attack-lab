@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.ai-work/
+captures/*.pcap
+!captures/baseline.pcap
+results/*.csv
+!results/baseline_*.csv
+sitl-data/
+.sitl-build.log
+
+# private planning notes + live-viewer runs
+PLAN.md
+results/live_*
