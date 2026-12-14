@@ -1,0 +1,43 @@
+{
+ "pcap": "captures/attack5.pcap",
+ "total_packets": 475,
+ "total_messages": 471,
+ "bad_data": 4,
+ "duration_s": 18.671,
+ "signed_pct": 0.0,
+ "by_msg_type": {
+  "GLOBAL_POSITION_INT": 84,
+  "MISSION_CURRENT": 84,
+  "GPS_RAW_INT": 84,
+  "EKF_STATUS_REPORT": 78,
+  "HEARTBEAT": 45,
+  "PARAM_VALUE": 31,
+  "STATUSTEXT": 25,
+  "COMMAND_LONG": 10,
+  "COMMAND_ACK": 10,
+  "MISSION_REQUEST": 7,
+  "MISSION_ITEM_INT": 7,
+  "PARAM_REQUEST_READ": 2,
+  "TIMESYNC": 1,
+  "MISSION_COUNT": 1,
+  "MISSION_ACK": 1,
+  "PARAM_SET": 1
+ },
+ "by_source": {
+  "255:190@172.30.0.20": {
+   "count": 37,
+   "first_t": 0.0,
+   "last_t": 18.005
+  },
+  "1:1@172.30.0.10": {
+   "count": 427,
+   "first_t": 0.646,
+   "last_t": 18.671
+  },
+  "255:190@172.30.0.40": {
+   "count": 7,
+   "first_t": 10.052,
+   "last_t": 11.282
+  }
+ }
+}

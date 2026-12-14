@@ -47,7 +47,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("csv")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--mission")
+    ap.add_argument("--mission", help="authorised mission json (drawn as black WPs)")
+    ap.add_argument("--inject", help="attacker waypoints json (drawn red) - for Phase 2 attacks")
+    ap.add_argument("--title", help="override the figure title")
     ap.add_argument("--sysid", type=int, default=1)
     ap.add_argument("--gif", action="store_true")
     a = ap.parse_args()
@@ -58,14 +60,19 @@ def main():
     e, n = to_en(lat, lon, lat[0], lon[0])
     wps = json.load(open(a.mission)) if a.mission else []
     we, wn = to_en([w["lat"] for w in wps], [w["lon"] for w in wps], lat[0], lon[0])
+    inj = json.load(open(a.inject)) if a.inject else []
+    ie, in_ = to_en([w["lat"] for w in inj], [w["lon"] for w in inj], lat[0], lon[0])
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
     ax1.plot(e, n, lw=1.5, label="flight path")
     ax1.plot(e[0], n[0], "go", ms=9, label="start")
     ax1.plot(e[-1], n[-1], "rs", ms=8, label="end")
     for i, (x, y) in enumerate(zip(we, wn), 1):
-        ax1.plot(x, y, "kx", ms=9)
+        ax1.plot(x, y, "kx", ms=9, label="authorised WP" if i == 1 else None)
         ax1.annotate(f"WP{i}", (x, y), textcoords="offset points", xytext=(5, 5))
+    for i, (x, y) in enumerate(zip(ie, in_), 1):
+        ax1.plot(x, y, "rX", ms=11, label="injected WP" if i == 1 else None)
+        ax1.annotate(f"INJ{i}", (x, y), textcoords="offset points", xytext=(5, 5), color="red")
     ax1.set(xlabel="East (m)", ylabel="North (m)", title="Top-down path")
     ax1.set_aspect("equal", adjustable="datalim")
     ax1.grid(alpha=.3)
@@ -73,7 +80,7 @@ def main():
     ax2.plot(t, alt)
     ax2.set(xlabel="time (s)", ylabel="altitude above home (m)", title="Altitude")
     ax2.grid(alpha=.3)
-    fig.suptitle(f"MAVLink lab - {os.path.basename(a.csv)}")
+    fig.suptitle(a.title or f"MAVLink lab - {os.path.basename(a.csv)}")
     fig.tight_layout()
     fig.savefig(a.out + "_path.png", dpi=120)
     print(f"wrote {a.out}_path.png ({len(t)} points, {t[-1] - t[0]:.0f} s)")

@@ -44,3 +44,17 @@ services:
     user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
     command: python -u /lab/viewer/server.py
     profiles: [view]
+
+  attacker:           # Phase 2: a third party on the "radio link" (reuses the tools image)
+    image: mal-tools:latest
+    networks:
+      linknet: {ipv4_address: 172.30.0.40}
+    volumes: ["./attacks:/lab/attacks:ro", "./results:/lab/results", "./captures:/lab/captures:ro"]
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    working_dir: /lab
+    # overridden on the command line, e.g.
+    #   docker compose --profile attack run --rm attacker \
+    #       python -u /lab/attacks/attack2_command_injection.py --action land --wait-flying
+    command: python -u /lab/attacks/attack1_recon.py --live 30 --out /lab/results/attack1_live
+    depends_on: [sitl]
+    profiles: [attack]

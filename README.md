@@ -12,8 +12,22 @@ radio transmission.
 | Phase | Content | State |
 |---|---|---|
 | 1 | Baseline: simulated copter flies a mission; link captured, decoded and plotted | ✅ done |
-| 2 | Attacks: sniffing, command injection, mission tampering, GCS impersonation, param tampering | planned |
+| 2 | Attacks: sniffing, command injection, mission tampering, GCS impersonation, param tampering | ✅ done |
 | 3 | Defences: MAVLink 2 signing, intrusion detector, results matrix | planned |
+
+### Phase 2 attacks
+Five standalone attacks in [`attacks/`](attacks/README.md), each run by a third-party
+`attacker` container that joins the same multicast "radio link" (reusing the `mal-tools`
+image). All exploit MAVLink's lack of authentication:
+
+1. **Passive recon** - listen only; rebuild home, the full mission, the flight path and every parameter from the link alone.
+2. **Command injection** - forge a `COMMAND_LONG` as the GCS (sysid 255) to force LAND/RTL or disarm mid-flight.
+3. **Mission tampering** - re-upload the mission (`MISSION_COUNT`/`MISSION_ITEM_INT`) so the drone flies to an unauthorised waypoint.
+4. **GCS impersonation** - a second station with the *same* sysid 255 floods heartbeats and overrides the operator; the drone can't tell them apart.
+5. **Parameter tampering** - disable a safety parameter (e.g. the `FS_THR_ENABLE` throttle failsafe, 1 -> 0) via `PARAM_SET` and confirm the change.
+
+Run them with `./scripts/run_attacks.sh` (or `./scripts/run_attacks.sh attack3` for one).
+Each writes a pcap to `captures/` and a decoded CSV/summary + path plot to `results/`.
 
 
 ## Architecture

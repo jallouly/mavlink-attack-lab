@@ -1,0 +1,381 @@
+{
+ "source": "captures/baseline.pcap",
+ "messages_seen": 3157,
+ "signed_pct": 0.0,
+ "link_participants": {
+  "1:1@172.30.0.10": {
+   "count": 2991,
+   "top_msgs": {
+    "GLOBAL_POSITION_INT": 674,
+    "MISSION_CURRENT": 674,
+    "GPS_RAW_INT": 674,
+    "EKF_STATUS_REPORT": 669,
+    "HEARTBEAT": 141
+   }
+  },
+  "255:190@172.30.0.20": {
+   "count": 166,
+   "top_msgs": {
+    "HEARTBEAT": 134,
+    "COMMAND_LONG": 24,
+    "MISSION_ITEM_INT": 7,
+    "MISSION_COUNT": 1
+   }
+  }
+ },
+ "home": {
+  "lat": 2.8327,
+  "lon": 101.7062,
+  "alt_m": 30.08
+ },
+ "mission_waypoints": [
+  {
+   "seq": 0,
+   "cmd": 16,
+   "cmd_name": "WAYPOINT",
+   "lat": 2.8327,
+   "lon": 101.7062,
+   "alt_m": 0.0
+  },
+  {
+   "seq": 1,
+   "cmd": 22,
+   "cmd_name": "TAKEOFF",
+   "lat": 2.8327,
+   "lon": 101.7062,
+   "alt_m": 20.0
+  },
+  {
+   "seq": 2,
+   "cmd": 16,
+   "cmd_name": "WAYPOINT",
+   "lat": 2.8332389,
+   "lon": 101.7062,
+   "alt_m": 20.0
+  },
+  {
+   "seq": 3,
+   "cmd": 16,
+   "cmd_name": "WAYPOINT",
+   "lat": 2.8332389,
+   "lon": 101.7067396,
+   "alt_m": 20.0
+  },
+  {
+   "seq": 4,
+   "cmd": 16,
+   "cmd_name": "WAYPOINT",
+   "lat": 2.8327,
+   "lon": 101.7067396,
+   "alt_m": 20.0
+  },
+  {
+   "seq": 5,
+   "cmd": 16,
+   "cmd_name": "WAYPOINT",
+   "lat": 2.8327,
+   "lon": 101.7062,
+   "alt_m": 20.0
+  },
+  {
+   "seq": 6,
+   "cmd": 20,
+   "cmd_name": "RTL",
+   "lat": 0.0,
+   "lon": 0.0,
+   "alt_m": 0.0
+  }
+ ],
+ "arm_mode_timeline": [
+  {
+   "t": 0.0,
+   "event": "mode -> STABILIZE"
+  },
+  {
+   "t": 0.0,
+   "event": "DISARMED"
+  },
+  {
+   "t": 0.905,
+   "event": "vehicle says: Barometer 1 calibration complete"
+  },
+  {
+   "t": 0.911,
+   "event": "vehicle says: Barometer 2 calibration complete"
+  },
+  {
+   "t": 1.438,
+   "event": "vehicle says: ArduPilot Ready"
+  },
+  {
+   "t": 1.438,
+   "event": "vehicle says: AHRS: DCM active"
+  },
+  {
+   "t": 1.734,
+   "event": "vehicle says: RC7: SaveWaypoint LOW"
+  },
+  {
+   "t": 3.437,
+   "event": "vehicle says: EKF3 IMU0 initialised"
+  },
+  {
+   "t": 3.437,
+   "event": "vehicle says: EKF3 IMU1 initialised"
+  },
+  {
+   "t": 3.437,
+   "event": "vehicle says: AHRS: EKF3 active"
+  },
+  {
+   "t": 4.783,
+   "event": "vehicle says: EKF3 IMU0 tilt alignment complete"
+  },
+  {
+   "t": 4.783,
+   "event": "vehicle says: EKF3 IMU1 tilt alignment complete"
+  },
+  {
+   "t": 4.883,
+   "event": "vehicle says: EKF3 IMU0 MAG0 initial yaw alignment complete"
+  },
+  {
+   "t": 4.883,
+   "event": "vehicle says: EKF3 IMU1 MAG0 initial yaw alignment complete"
+  },
+  {
+   "t": 8.795,
+   "event": "vehicle says: GPS 1: probing for u-blox at 230400 baud"
+  },
+  {
+   "t": 8.812,
+   "event": "vehicle says: GPS 1: detected u-blox"
+  },
+  {
+   "t": 9.139,
+   "event": "vehicle says: Flight plan received"
+  },
+  {
+   "t": 9.145,
+   "event": "mode -> GUIDED"
+  },
+  {
+   "t": 9.151,
+   "event": "vehicle says: Arm: Accels inconsistent"
+  },
+  {
+   "t": 9.151,
+   "event": "vehicle says: Arm: AHRS: waiting for home"
+  },
+  {
+   "t": 11.154,
+   "event": "vehicle says: Arm: Accels inconsistent"
+  },
+  {
+   "t": 11.154,
+   "event": "vehicle says: Arm: AHRS: waiting for home"
+  },
+  {
+   "t": 13.156,
+   "event": "vehicle says: Arm: Gyros inconsistent"
+  },
+  {
+   "t": 13.157,
+   "event": "vehicle says: Arm: AHRS: waiting for home"
+  },
+  {
+   "t": 15.158,
+   "event": "vehicle says: Arm: Gyros inconsistent"
+  },
+  {
+   "t": 15.158,
+   "event": "vehicle says: Arm: AHRS: waiting for home"
+  },
+  {
+   "t": 17.161,
+   "event": "vehicle says: Arm: Gyros inconsistent"
+  },
+  {
+   "t": 17.161,
+   "event": "vehicle says: Arm: AHRS: waiting for home"
+  },
+  {
+   "t": 19.006,
+   "event": "vehicle says: EKF3 IMU0 origin set"
+  },
+  {
+   "t": 19.035,
+   "event": "vehicle says: Field Elevation Set: 30m"
+  },
+  {
+   "t": 19.164,
+   "event": "vehicle says: Arm: Gyros inconsistent"
+  },
+  {
+   "t": 19.164,
+   "event": "vehicle says: Arm: Need Position Estimate"
+  },
+  {
+   "t": 19.201,
+   "event": "vehicle says: EKF3 IMU1 origin set"
+  },
+  {
+   "t": 21.168,
+   "event": "vehicle says: Arm: Gyros inconsistent"
+  },
+  {
+   "t": 21.168,
+   "event": "vehicle says: Arm: Need Position Estimate"
+  },
+  {
+   "t": 23.17,
+   "event": "vehicle says: Arm: Need Position Estimate"
+  },
+  {
+   "t": 25.172,
+   "event": "vehicle says: Arm: Need Position Estimate"
+  },
+  {
+   "t": 27.179,
+   "event": "vehicle says: Arm: Need Position Estimate"
+  },
+  {
+   "t": 29.184,
+   "event": "vehicle says: Arm: Need Position Estimate"
+  },
+  {
+   "t": 29.441,
+   "event": "vehicle says: PreArm: Need Position Estimate"
+  },
+  {
+   "t": 31.188,
+   "event": "vehicle says: Arm: Need Position Estimate"
+  },
+  {
+   "t": 33.193,
+   "event": "vehicle says: Arm: Need Position Estimate"
+  },
+  {
+   "t": 35.195,
+   "event": "vehicle says: Arm: Need Position Estimate"
+  },
+  {
+   "t": 37.201,
+   "event": "vehicle says: Arm: Need Position Estimate"
+  },
+  {
+   "t": 39.207,
+   "event": "vehicle says: Arm: Need Position Estimate"
+  },
+  {
+   "t": 40.41,
+   "event": "vehicle says: EKF3 IMU0 is using GPS"
+  },
+  {
+   "t": 40.611,
+   "event": "vehicle says: EKF3 IMU1 is using GPS"
+  },
+  {
+   "t": 41.211,
+   "event": "vehicle says: Arming motors"
+  },
+  {
+   "t": 42.035,
+   "event": "ARMED"
+  },
+  {
+   "t": 46.88,
+   "event": "vehicle says: EKF3 IMU1 MAG0 in-flight yaw alignment complete"
+  },
+  {
+   "t": 46.886,
+   "event": "vehicle says: EKF3 IMU0 MAG0 in-flight yaw alignment complete"
+  },
+  {
+   "t": 53.105,
+   "event": "mode -> AUTO"
+  },
+  {
+   "t": 53.105,
+   "event": "vehicle says: Mission: 1 Takeoff"
+  },
+  {
+   "t": 54.816,
+   "event": "vehicle says: Mission: 2 WP"
+  },
+  {
+   "t": 66.3,
+   "event": "vehicle says: Reached command #2"
+  },
+  {
+   "t": 66.301,
+   "event": "vehicle says: Mission: 3 WP"
+  },
+  {
+   "t": 75.106,
+   "event": "vehicle says: Reached command #3"
+  },
+  {
+   "t": 75.106,
+   "event": "vehicle says: Mission: 4 WP"
+  },
+  {
+   "t": 83.909,
+   "event": "vehicle says: Reached command #4"
+  },
+  {
+   "t": 83.909,
+   "event": "vehicle says: Mission: 5 WP"
+  },
+  {
+   "t": 94.866,
+   "event": "vehicle says: Reached command #5"
+  },
+  {
+   "t": 94.866,
+   "event": "vehicle says: Mission: 6 RTL"
+  },
+  {
+   "t": 131.708,
+   "event": "vehicle says: SIM Hit ground at 0.498442 m/s"
+  },
+  {
+   "t": 133.788,
+   "event": "vehicle says: Disarming motors"
+  },
+  {
+   "t": 134.053,
+   "event": "DISARMED"
+  }
+ ],
+ "parameters_recovered": 26,
+ "parameters": {
+  "BARO1_GND_PRESS": 101324.960938,
+  "BARO2_GND_PRESS": 101324.351562,
+  "INS_GYR_ID": 2752772.0,
+  "INS_ACC_ID": 2753028.0,
+  "INS_GYR2_ID": 2752780.0,
+  "INS_ACC2_ID": 2753036.0,
+  "INS_GYROFFS_X": 3.4e-05,
+  "INS_GYROFFS_Y": 3.1e-05,
+  "INS_GYROFFS_Z": 2.3e-05,
+  "INS_GYR1_CALTEMP": 25.018353,
+  "INS_GYR2OFFS_X": 2.5e-05,
+  "INS_GYR2OFFS_Y": 3.7e-05,
+  "INS_GYR2OFFS_Z": 7.4e-05,
+  "INS_GYR2_CALTEMP": 25.018353,
+  "INS_GYR3OFFS_X": 0.0,
+  "INS_GYR3OFFS_Y": 0.0,
+  "INS_GYR3OFFS_Z": 0.0,
+  "INS_GYR3_ID": 0.0,
+  "ARMING_SKIPCHK": 0.0,
+  "EK3_SRC1_POSXY": 3.0,
+  "MIS_TOTAL": 7.0,
+  "STAT_RUNTIME": 134.0,
+  "STAT_FLTTIME": 88.0,
+  "STAT_FLTCNT": 1.0,
+  "STAT_DISTFLWN": 274.492981,
+  "MOT_THST_HOVER": 0.371198
+ },
+ "flight_points": 636
+}
