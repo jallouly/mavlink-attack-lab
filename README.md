@@ -29,6 +29,9 @@ image). All exploit MAVLink's lack of authentication:
 Run them with `./scripts/run_attacks.sh` (or `./scripts/run_attacks.sh attack3` for one).
 Each writes a pcap to `captures/` and a decoded CSV/summary + path plot to `results/`.
 
+> These attacks exist to measure a defence. **Phase 3 is next:** turn on MAVLink 2 message
+> signing and a simple intrusion detector, then re-run all five attacks and show they fail.
+
 
 ## Architecture
 ```
